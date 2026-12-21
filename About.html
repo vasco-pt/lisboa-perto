@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About - Lisboa+Perto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <style>
+    .header-section {
+      background-color: #f5f5f5;
+      padding: 20px;
+      border-bottom: 1px solid #e7e7e7;
+    }
+    .content-section {
+      padding: 20px 0;
+    }
+    .footer {
+      margin-top: 20px;
+      padding: 20px 0;
+      background-color: #f5f5f5;
+      border-top: 1px solid #e7e7e7;
+    }
+    .carousel-inner > .item > img {
+      margin: 0 auto;
+      width: 50%;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Botão para voltar -->
+<button onclick="goBack()" class="btn btn-info btn-sm" style="margin-top: 20px;">Voltar</button>
+
+
+<div class="container">
+
+  <script>
+  function goBack() {
+    window.history.back();
+  }
+  </script>
+
+  <div class="header-section text-center">
+    <h1>Lisboa+Perto</h1>
+    <p>Conectando os cidadãos com a Câmara Municipal de Lisboa</p>
+  </div>
+
+  <div class="content-section">
+    <div class="row">
+      <div class="col-lg-12">
+        <h2>Nossa Missão</h2>
+        <p>Contribuir para uma Lisboa mais conectada e participativa, onde cada cidadão tem voz ativa nas decisões e melhorias da vida urbana.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer text-center">
+    <p>© Lisboa+Perto 2024</p>
+    <!-- Botão para ir para a página Home -->
+    <a href="PHP/home.php" class="btn btn-info">Home</a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registar Ocorrência - Lisboa+Perto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>Registro de Ocorrência</h2>
+    <form id="registrationForm" method="post" action="PHP/nova_ocorrencia.php" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="nome">Categoria</label>
+            <select class="form-control" id="categoria" name="categoria" required title="Selecione uma categoria">
+                <option disabled selected value style="display:none"> -- selecione uma categoria -- </option>
+                <option value="Estradas">Estradas</option>
+                <option value="Passeio">Passeio</option>
+                <option value="Iluminação">Iluminação</option>
+            </select>
+        </div>
+
+        <!-- Subcategory sections with improved scripting for visibility -->
+        <div class="form-group subcat" id="div_estradas" style="display: none;">
+            <label for="subcategoria_estradas">Subcategoria</label>
+            <select class="form-control" id="subcategoria_estradas">
+                <option disabled selected value style="display:none"> -- selecione uma subcategoria -- </option>
+                <option value="Danos na estrada">Danos na estrada</option>
+            </select>
+        </div>
+
+        <div class="form-group subcat" id="div_passeio" style="display: none;">
+            <label for="subcategoria_passeio">Subcategoria</label>
+            <select class="form-control" id="subcategoria_passeio">
+                <option disabled selected value style="display:none"> -- selecione uma subcategoria -- </option>
+                <option value="Calçada danificada">Calçada danificada</option>
+            </select>
+        </div>
+
+        <div class="form-group subcat" id="div_iluminacao" style="display: none;">
+            <label for="subcategoria_iluminacao">Subcategoria</label>
+            <select class="form-control" id="subcategoria_iluminacao">
+                <option disabled selected value style="display:none"> -- selecione uma subcategoria -- </option>
+                <option value="Lâmpada de rua queimada">Lâmpada de rua queimada</option>
+            </select>
+        </div>
+
+        <!-- Rest of the form -->
+        <div class="form-group">
+            <label for="descricao">Descrição</label>
+            <input type="text" class="form-control" id="descricao" name="descricao" maxlength="300">
+        </div>
+
+        <div class="form-group">
+            <label for="foto">Fotografia</label>
+            <input type="file" class="form-control" id="foto" name="foto" accept=".png, .jpg, .jpeg">
+        </div>
+
+        <div class="form-group">
+            <label for="morada">Morada</label>
+            <input type="text" class="form-control" id="morada" name="morada" required>
+        </div>
+
+        <div class="form-group">
+            <label for="localidade">Localidade</label>
+            <input type="text" class="form-control" id="localidade" name="localidade" required>
+        </div>
+
+        <button type="submit" name="submit" class="btn btn-primary">Registrar</button>
+    </form>
+
+    <a href="PHP/home.php" class="btn btn-secondary mt-3">Voltar para a Página Inicial</a>
+</div>
+
+<script>
+    function toggleSubcategories() {
+        var selectedCategory = document.getElementById('categoria').value;
+        var subcategories = document.querySelectorAll('.subcat');
+        subcategories.forEach(function(div) {
+            div.style.display = 'none'; // Hide all subcategory divs
+        });
+        
+        if (selectedCategory === 'Estradas') {
+            document.getElementById('div_estradas').style.display = 'block';
+        } else if (selectedCategory === 'Passeio') {
+            document.getElementById('div_passeio').style.display = 'block';
+        } else if (selectedCategory === 'Iluminação') {
+            document.getElementById('div_iluminacao').style.display = 'block';
+        }
+    }
+
+    document.getElementById('categoria').addEventListener('change', toggleSubcategories);
+
+    // Initialize subcategories on load based on the selected category
+    window.onload = function() {
+        toggleSubcategories();
+    };
+</script>
+
+</body>
+</html>

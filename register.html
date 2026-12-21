@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Lisboa+Perto</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>Registro de Usuário</h2>
+    <form id="registrationForm" method="post" action="PHP/register.php">
+        <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" class="form-control" id="nome" name="nome" maxlength="20" required pattern="[A-Za-z]+" title="Nome deve conter apenas letras">
+        </div>
+
+        <div class="form-group">
+            <label for="apelido">Apelido</label>
+            <input type="text" class="form-control" id="apelido" name="apelido" maxlength="20" required pattern="[A-Za-z]+" title="Apelido deve conter apenas letras">
+        </div>
+
+        <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" class="form-control" id="email" name="email" maxlength="50" required>
+        </div>
+
+        <div class="form-group">
+            <label for="pass">Senha</label>
+            <input type="password" class="form-control" id="pass" name="pass" maxlength="25" required pattern=".{6,}" title="Senha deve conter pelo menos 6 caracteres">
+        </div>
+
+        <div class="form-group">
+            <label for="nif">NIF</label>
+            <input type="text" class="form-control" id="nif" name="nif" maxlength="9" required pattern="\d{9}" title="NIF deve conter 9 dígitos">
+        </div>
+
+        <div class="form-group">
+            <label for="telemovel">Telemóvel</label>
+            <input type="tel" class="form-control" id="telemovel" name="telemovel" maxlength="9" required pattern="\d{9}" title="Telemóvel deve conter 9 dígitos">
+        </div>
+
+        <div class="form-group">
+            <label for="morada">Morada</label>
+            <input type="text" class="form-control" id="morada" name="morada" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Registrar</button>
+    </form>
+  <a href="PHP/home.php" class="btn btn-secondary mt-3">Voltar para a Página Inicial</a>
+</div>
+
+
+</body>
+</html>
